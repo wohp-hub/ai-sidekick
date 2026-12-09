@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Sidekick Chat</title>
+    <meta name="description" content="Modelloffener KI-Chat-Client als Progressive Web App" />
+    <meta name="theme-color" content="#0f6cbd" />
+    <meta name="referrer" content="no-referrer" />
+    <base href="/ai-sidekick/" />
+    <link href="_framework/dotnet.hqknovqx2w.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-uZyx1Y6le9lMyoI7DR6s6DUO4Ft2syj1A2f3ccpNj/Q=" />
+    <link href="_content/Microsoft.FluentUI.AspNetCore.Components/css/reboot.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link href="AiSidekickChat.styles.css" rel="stylesheet" />
+    <link href="manifest.webmanifest" rel="manifest" />
+    <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+    <script type="importmap">{
+  "imports": {
+    "./_framework/dotnet.js": "./_framework/dotnet.hqknovqx2w.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/dotnet.hqknovqx2w.js": "sha256-uZyx1Y6le9lMyoI7DR6s6DUO4Ft2syj1A2f3ccpNj/Q=",
+    "./_framework/dotnet.js": "sha256-uZyx1Y6le9lMyoI7DR6s6DUO4Ft2syj1A2f3ccpNj/Q=",
+    "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
+    "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
+  }
+}</script>
+</head>
+
+<body>
+    <div id="app">
+        <svg class="loading-progress">
+            <circle r="40%" cx="50%" cy="50%" />
+            <circle r="40%" cx="50%" cy="50%" />
+        </svg>
+        <div class="loading-progress-text"></div>
+    </div>
+
+    <div id="blazor-error-ui">
+        Ein unerwarteter Fehler ist aufgetreten.
+        <a href="." class="reload">Neu laden</a>
+        <span class="dismiss">🗙</span>
+    </div>
+    <script src="_framework/blazor.webassembly.js"></script>
+    <script>navigator.serviceWorker.register('service-worker.js', { updateViaCache: 'none' });</script>
+</body>
+
+</html>
