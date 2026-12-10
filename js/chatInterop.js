@@ -99,3 +99,64 @@ export function scrollToBottom(element) {
 export async function copyText(text) {
     await navigator.clipboard.writeText(text);
 }
+
+// Downloads and code block toolbar (buttons rendered by MarkdownRenderer).
+
+const MimeTypes = {
+    csv: 'text/csv', tsv: 'text/tab-separated-values', md: 'text/markdown', json: 'application/json',
+    xml: 'application/xml', html: 'text/html', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml'
+};
+
+function timestamp() {
+    const now = new Date();
+    const pad = value => String(value).padStart(2, '0');
+    return `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+}
+
+export function downloadText(baseName, extension, text) {
+    const ext = /^[a-z0-9]{1,10}$/i.test(extension ?? '') ? extension.toLowerCase() : 'txt';
+    // Excel only detects UTF-8 in CSV files with a byte order mark.
+    const content = ext === 'csv' || ext === 'tsv' ? '\uFEFF' + text : text;
+    const blob = new Blob([content], { type: `${MimeTypes[ext] ?? 'text/plain'};charset=utf-8` });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${baseName}-${timestamp()}.${ext}`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+function flashLabel(button, label) {
+    const original = button.dataset.label ?? button.textContent;
+    button.dataset.label = original;
+    button.textContent = label;
+    clearTimeout(button._flashTimer);
+    button._flashTimer = setTimeout(() => { button.textContent = original; }, 1500);
+}
+
+export function initCodeBlocks(container) {
+    const onClick = async event => {
+        const button = event.target.closest?.('[data-code-action]');
+        if (!button || !container.contains(button)) {
+            return;
+        }
+        const code = button.closest('.code-block')?.querySelector('pre code, pre')?.textContent ?? '';
+        if (button.dataset.codeAction === 'copy') {
+            try {
+                await navigator.clipboard.writeText(code);
+                flashLabel(button, 'Kopiert');
+            } catch {
+                flashLabel(button, 'Fehlgeschlagen');
+            }
+        } else if (button.dataset.codeAction === 'download') {
+            downloadText('code', button.dataset.extension, code);
+        }
+    };
+
+    container.addEventListener('click', onClick);
+    return {
+        dispose: () => container.removeEventListener('click', onClick)
+    };
+}
