@@ -2,6 +2,19 @@
 
 /* ---------- Shell ---------- */
 
+/* iOS standalone PWA (status bar "black-translucent", viewport-fit=cover): the content is drawn
+   below the status bar. Let the brand-colored header extend under it so iOS shows no blurred
+   system bar between status bar and header; keep content clear of notch and home indicator. */
+.fluent-layout-item[area=header] {
+  padding-top: calc(8px + env(safe-area-inset-top, 0px));
+  padding-left: calc(8px + env(safe-area-inset-left, 0px));
+  padding-right: calc(8px + env(safe-area-inset-right, 0px));
+}
+
+.fluent-layout-item[area=nav] {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
 .content {
   height: 100%;
   width: 100%;
@@ -10,6 +23,102 @@
 #main-menu {
   padding-top: 12px;
   height: 100%;
+}
+
+/* Collapsible side navigation (wide screens only; the mobile hamburger panel always shows the full menu). */
+.nav-collapse-bar {
+  display: none;
+}
+
+.fluent-layout-item[area=nav] .nav-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.fluent-layout-item[area=nav] .nav-collapse-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 8px 0;
+}
+
+.fluent-layout-item[area=nav] #main-menu {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  padding-top: 4px;
+}
+
+.fluent-layout-item[area=nav] .nav-shell.collapsed .nav-collapse-bar {
+  justify-content: center;
+  padding: 8px 4px 0;
+}
+
+.fluent-layout-item[area=nav] .nav-shell.collapsed #main-menu {
+  display: none;
+}
+
+/* Icon rail shown instead of the full menu while collapsed. */
+.nav-rail {
+  display: none;
+}
+
+.fluent-layout-item[area=nav] .nav-shell.collapsed .nav-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+}
+
+.nav-rail-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: var(--borderRadiusMedium);
+  background: transparent;
+  color: var(--colorNeutralForeground2);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nav-rail-item:hover {
+  background: var(--colorNeutralBackground2Hover, var(--colorSubtleBackgroundHover));
+  color: var(--colorNeutralForeground1);
+}
+
+.nav-rail-item:focus-visible {
+  outline: 2px solid var(--colorStrokeFocus2);
+  outline-offset: 1px;
+}
+
+.nav-rail-item.active {
+  background: var(--colorNeutralBackground2Selected, var(--colorSubtleBackgroundSelected));
+  color: var(--colorBrandForeground1);
+}
+
+/* Selection indicator like FluentNav. */
+.nav-rail-item.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--colorCompoundBrandForeground1, var(--colorBrandForeground1));
+}
+
+.nav-rail-divider {
+  width: 24px;
+  height: 1px;
+  margin: 4px 0;
+  background: var(--colorNeutralStroke2);
 }
 
 .app-logo {
@@ -157,6 +266,15 @@ a:focus-within .nav-conversation-title {
   min-height: 0;
   overflow-y: auto;
   scroll-behavior: smooth;
+}
+
+/* New chat: composer sits right below the welcome hint instead of at the bottom */
+.chat-page.is-empty .chat-messages {
+  flex: 0 1 auto;
+}
+
+.chat-page.is-empty .chat-composer-area {
+  padding-top: 0;
 }
 
 .chat-column {
@@ -395,7 +513,7 @@ a:focus-within .nav-conversation-title {
 
 .chat-composer-area {
   flex: 0 0 auto;
-  padding: 8px 0 12px 0;
+  padding: 8px 0 calc(12px + env(safe-area-inset-bottom, 0px)) 0;
   background: linear-gradient(to bottom, transparent, var(--colorNeutralBackground1) 24px);
 }
 
