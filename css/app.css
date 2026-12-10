@@ -134,6 +134,30 @@ fluent-drawer[hamburger] fluent-drawer-body {
   background: var(--colorNeutralStroke2);
 }
 
+/* Hint for a newly published version, floating below the header. */
+.update-banner {
+  position: fixed;
+  top: calc(52px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 24px));
+  z-index: 90;
+  box-shadow: var(--shadow16);
+  border-radius: var(--borderRadiusMedium);
+}
+
+/* Version below the side navigation. */
+.nav-version {
+  padding: 8px 16px 12px;
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase100);
+  line-height: var(--lineHeightBase100);
+}
+
+.fluent-layout-item[area=nav] .nav-shell.collapsed .nav-version {
+  display: none;
+}
+
 .app-logo {
   margin: 0 8px 0 4px;
 }
@@ -657,6 +681,21 @@ a:focus-within .nav-conversation-title {
   max-width: 820px;
   margin: 0 auto;
   padding: 24px 16px 48px 16px;
+}
+
+.app-info {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 0;
+}
+
+.app-info dt {
+  color: var(--colorNeutralForeground3);
+}
+
+.app-info dd {
+  margin: 0;
 }
 
 .settings-card {
