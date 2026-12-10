@@ -1,5 +1,5 @@
 self.assetsManifest = {
-  "version": "G6m+XbFg",
+  "version": "zope+HMG",
   "assets": [
     {
       "hash": "sha256-KdcZBnagX1bm49CColJgv44+arl18KBsE2BAJ6rcuMc=",
@@ -58,8 +58,8 @@ self.assetsManifest = {
       "url": "_content/Microsoft.FluentUI.AspNetCore.Components/css/reboot.css"
     },
     {
-      "hash": "sha256-IKbuFbumg/cqSMUZNFKkeCJLHX5ncmjvTunLilQqijw=",
-      "url": "_framework/AiSidekickChat.0ownpeb5ji.wasm"
+      "hash": "sha256-OhPW+R4DuPsI6ynAWZFlNlbg6IFSnbJIHkgQxUp6LlI=",
+      "url": "_framework/AiSidekickChat.qgqpd5mkp4.wasm"
     },
     {
       "hash": "sha256-SC5QmMGmtrEHrJ29WMZPnPVlB/Qu54tTFGhVEZt8HWc=",
@@ -174,8 +174,8 @@ self.assetsManifest = {
       "url": "_framework/System.Collections.Specialized.opt5x1z2wl.wasm"
     },
     {
-      "hash": "sha256-GUnL+/oUMIiEdfjTIK31J7H1CHI7D4/vIlDSgKIPqSc=",
-      "url": "_framework/System.Collections.rntv3nzh79.wasm"
+      "hash": "sha256-jYpTOAkPxrdzWDEU33hYc8iVhL+ksKMM7BOzXGOalK8=",
+      "url": "_framework/System.Collections.tcw73u9t5q.wasm"
     },
     {
       "hash": "sha256-bL4er7b+7Ca38opjjf6nl3W7hWKJNNTGxjcn37Pz5jw=",
@@ -342,6 +342,10 @@ self.assetsManifest = {
       "url": "_framework/blazor.webassembly.js.map"
     },
     {
+      "hash": "sha256-suPDF2uPhJWil2b2vNsF9svtp7DpfWd7gsmeUgGzdzM=",
+      "url": "_framework/dotnet.ewodd0j4mu.js"
+    },
+    {
       "hash": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
       "url": "_framework/dotnet.native.816pn5h37b.js"
     },
@@ -352,10 +356,6 @@ self.assetsManifest = {
     {
       "hash": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
       "url": "_framework/dotnet.runtime.er77secmon.js"
-    },
-    {
-      "hash": "sha256-B5Yi3u8xWGUp0SJetwt0h009dtw+agvlYw3WmZ3IlOk=",
-      "url": "_framework/dotnet.vi2lqj5nwb.js"
     },
     {
       "hash": "sha256-eZuX0pntrUwNrAmFCMwpxJjFA3/Myi/rW2x9mEZ+Mbg=",
@@ -410,7 +410,7 @@ self.assetsManifest = {
       "url": "icon-512.png"
     },
     {
-      "hash": "sha256-5dCp0VD6pevsMB1a+FF6ELvfPwLXbz52oXgWUfRdEDg=",
+      "hash": "sha256-SrTocSYXHigFuxv3sOEgsIfYTD3PNPX+5qRcEUap6Hw=",
       "url": "index.html"
     },
     {
