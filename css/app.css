@@ -4,14 +4,27 @@
 
 /* iOS standalone PWA (status bar "black-translucent", viewport-fit=cover): the content is drawn
    below the status bar. Let the brand-colored header extend under it so iOS shows no blurred
-   system bar between status bar and header; keep content clear of notch and home indicator. */
-.fluent-layout-item[area=header] {
+   system bar between status bar and header; keep content clear of notch and home indicator.
+   FluentLayout sets the header height inline (--layout-header-height: 44px), hence !important to grow it,
+   and its stylesheet loads after app.css, hence the extra .fluent-layout for specificity. */
+.fluent-layout {
+  --layout-header-height: calc(44px + env(safe-area-inset-top, 0px)) !important;
+}
+
+.fluent-layout .fluent-layout-item[area=header] {
   padding-top: calc(8px + env(safe-area-inset-top, 0px));
   padding-left: calc(8px + env(safe-area-inset-left, 0px));
   padding-right: calc(8px + env(safe-area-inset-right, 0px));
 }
 
-.fluent-layout-item[area=nav] {
+.fluent-layout .fluent-layout-item[area=nav] {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+/* Mobile hamburger panel: keep its close button and menu below the status bar. */
+fluent-drawer[hamburger] fluent-drawer-body {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   padding-left: env(safe-area-inset-left, 0px);
 }
 
