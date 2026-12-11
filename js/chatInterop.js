@@ -113,7 +113,7 @@ function timestamp() {
     return `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
 }
 
-export function downloadText(baseName, extension, text) {
+export function downloadText(baseName, extension, text, withTimestamp = true) {
     const ext = /^[a-z0-9]{1,10}$/i.test(extension ?? '') ? extension.toLowerCase() : 'txt';
     // Excel only detects UTF-8 in CSV files with a byte order mark.
     const content = ext === 'csv' || ext === 'tsv' ? '\uFEFF' + text : text;
@@ -121,7 +121,7 @@ export function downloadText(baseName, extension, text) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `${baseName}-${timestamp()}.${ext}`;
+    link.download = withTimestamp ? `${baseName}-${timestamp()}.${ext}` : `${baseName}.${ext}`;
     document.body.appendChild(link);
     link.click();
     link.remove();
